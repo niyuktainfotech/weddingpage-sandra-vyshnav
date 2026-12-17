@@ -8,7 +8,8 @@ export function Seo() {
   useEffect(() => {
     const origin = window.location.origin;
     const canonicalUrl = `${origin}/`;
-    const imageUrl = `${origin}/img-8.png`;
+
+    const imageUrl = `${origin}/new-01.jpeg`;
 
     document.title = title;
 

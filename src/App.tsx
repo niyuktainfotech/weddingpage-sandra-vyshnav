@@ -7,14 +7,15 @@ import AOS from "aos";
 import "aos/dist/aos.css";
 
 const images = [
-    "/img-1.jpeg",
-    "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Smiling%20Couple%20by%20the%20Ocean-UAPOXP6jTtOYCjLZjqRRrNSJa0Yrnz.png",
-    "/img-4.jpeg",
-    "/img-5.jpeg",
-    "/img-6.1.png",
-    "/img-8.png",
-    "/img-11.png",
-    "/img-10.png"
+  "/new-03.jpeg",
+  "/img-3.jpeg",
+  "/img-4.jpeg",
+  "/img-5.jpeg",
+  "/img-6.1.png",
+  "/new-01.jpeg",
+  "/new-02.jpeg",
+  "/new-05.jpeg",
+  "new-04.jpeg",
 ];
 
 interface TimeLeft {
@@ -113,27 +114,27 @@ const App: React.FC = () => {
 
   const [currentIndex, setCurrentIndex] = useState(0);
 
-    const nextSlide = () => {
-        setCurrentIndex((prev) => (prev + 1) % images.length);
-    };
+  const nextSlide = () => {
+    setCurrentIndex((prev) => (prev + 1) % images.length);
+  };
 
-    const prevSlide = () => {
-        setCurrentIndex((prev) =>
-            (prev - 1 + images.length) % images.length
-        );
-    };
+  const prevSlide = () => {
+    setCurrentIndex((prev) =>
+      (prev - 1 + images.length) % images.length
+    );
+  };
 
-    const getPosition = (index: number) => {
-        if (index === currentIndex) return "active";
+  const getPosition = (index: number) => {
+    if (index === currentIndex) return "active";
 
-        if (index === (currentIndex - 1 + images.length) % images.length)
-            return "prev";
+    if (index === (currentIndex - 1 + images.length) % images.length)
+      return "prev";
 
-        if (index === (currentIndex + 1) % images.length)
-            return "next";
+    if (index === (currentIndex + 1) % images.length)
+      return "next";
 
-        return "hidden";
-}
+    return "hidden";
+  }
 
   return (
 
@@ -152,7 +153,7 @@ const App: React.FC = () => {
           <a href="#home">Home</a>
           <a href="#couple">Our Story</a>
           <a href="#events">The Ceremony</a>
-          <a href="#venue">Venue</a>
+          <a href="#events">Venue</a>
         </nav>
 
       </header>
@@ -278,12 +279,12 @@ const App: React.FC = () => {
           <span className="sparkle sparkle-10">✦</span>
         </div>
 
-         
+
 
         <div className="couple-image-wrapper" data-aos="zoom-in">
 
           <img
-            src="img-7.png"
+            src="/new-01.jpeg"
             alt="Sandra and Vyshak"
             loading="lazy"
             decoding="async"
@@ -294,7 +295,7 @@ const App: React.FC = () => {
 
         <div className="couple-content" data-aos="fade-up">
 
-        
+
 
           <p className="section-subtitle">
             TWO HEARTS, ONE JOURNEY
@@ -332,69 +333,68 @@ const App: React.FC = () => {
         transition={{ duration: 0.7, ease: "easeOut" }}
       >
 
-            <div className="gallery-heading">
-                <h2>OUR MOMENTS</h2>
-                <div className="heading-decoration">
-                    <span></span>
-                    <i>◇</i>
-                    <span></span>
-                </div>
-            </div>
+        <div className="gallery-heading">
+          <h2>OUR MOMENTS</h2>
+          <div className="heading-decoration">
+            <span></span>
+            <i>◇</i>
+            <span></span>
+          </div>
+        </div>
 
-            <div className="carousel-container">
+        <div className="carousel-container">
 
-                <div className="carousel-track">
+          <div className="carousel-track">
 
-                    {images.map((image, index) => (
-                        <button
-                            key={image}
-                            className={`carousel-card ${getPosition(index)}`}
-                            onClick={() => setCurrentIndex(index)}
-                            aria-label={`View photograph ${index + 1}`}
-                            tabIndex={getPosition(index) === "hidden" ? -1 : 0}
-                        >
-                            <img src={image} alt={`Wedding memory ${index + 1}`} loading="lazy" decoding="async" />
-                        </button>
-                    ))}
+            {images.map((image, index) => (
+              <button
+                key={image}
+                className={`carousel-card ${getPosition(index)}`}
+                onClick={() => setCurrentIndex(index)}
+                aria-label={`View photograph ${index + 1}`}
+                tabIndex={getPosition(index) === "hidden" ? -1 : 0}
+              >
+                <img src={image} alt={`Wedding memory ${index + 1}`} loading="lazy" decoding="async" />
+              </button>
+            ))}
 
-                </div>
+          </div>
 
-            </div>
+        </div>
 
-            <div className="gallery-controls">
+        <div className="gallery-controls">
 
-                <button
-                    className="gallery-dot-arrow"
-                    onClick={prevSlide}
-                    aria-label="Previous image"
-                >
-                    ‹
-                </button>
+          <button
+            className="gallery-dot-arrow"
+            onClick={prevSlide}
+            aria-label="Previous image"
+          >
+            ‹
+          </button>
 
-                <div className="gallery-dots">
-                    {images.map((image, index) => (
-                        <button
-                            key={`${image}-${index}`}
-                            className={`gallery-dot ${
-                                currentIndex === index ? "selected" : ""
-                            }`}
-                            onClick={() => setCurrentIndex(index)}
-                            aria-label={`Go to image ${index + 1}`}
-                        />
-                    ))}
-                </div>
+          <div className="gallery-dots">
+            {images.map((image, index) => (
+              <button
+                key={`${image}-${index}`}
+                className={`gallery-dot ${currentIndex === index ? "selected" : ""
+                  }`}
+                onClick={() => setCurrentIndex(index)}
+                aria-label={`Go to image ${index + 1}`}
+              />
+            ))}
+          </div>
 
-                <button
-                    className="gallery-dot-arrow"
-                    onClick={nextSlide}
-                    aria-label="Next image"
-                >
-                    ›
-                </button>
+          <button
+            className="gallery-dot-arrow"
+            onClick={nextSlide}
+            aria-label="Next image"
+          >
+            ›
+          </button>
 
-            </div>
+        </div>
 
-        </motion.section>
+      </motion.section>
 
 
       {/* WHAT TO EXPECT / WEDDING CEREMONY */}
@@ -404,7 +404,7 @@ const App: React.FC = () => {
         <div className="expect-background" data-aos="fade-in">
 
           <img
-            src="/img-10.png"
+            src="/new-05.jpeg"
             alt="Sandra and Vyshak wedding photograph"
             loading="lazy"
             decoding="async"
@@ -548,7 +548,7 @@ const App: React.FC = () => {
 
         </section> */}
 
-        
+
 
 
       {/* VENUE / GETTING AROUND */}
@@ -619,7 +619,7 @@ const App: React.FC = () => {
       <section className="rsvp-section" data-aos="fade-in">
 
         <img
-          src="/img-8.png"
+          src="/new-02.jpeg"
           alt="Sandra and Vyshak"
           loading="lazy"
           decoding="async"
