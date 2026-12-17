@@ -150,7 +150,7 @@ const App: React.FC = () => {
         </a>
 
         <nav className="header-nav" aria-label="Main navigation">
-          <a href="#home">Home</a>
+          <a href="#home">Our Beginning</a>
           <a href="#couple">Our Story</a>
           <a href="#events">The Ceremony</a>
           <a href="#events">Venue</a>
